@@ -1,0 +1,58 @@
+:root{
+  --bg:#f7fafc; --card:#fff; --muted:#6b7280; --accent:#0ea5a4; --accent-2:#10b981;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#0f172a; -webkit-font-smoothing:antialiased}
+.topbar{display:flex;align-items:center;gap:12px; padding:12px; background:linear-gradient(90deg,#e6fffa,white); position:sticky; top:0; z-index:40; border-bottom:1px solid #e6e6e6}
+.brand{font-weight:800; color:var(--accent); font-size:18px}
+.searchwrap{flex:1}
+.searchwrap input{width:100%; padding:8px 10px; border-radius:8px; border:1px solid #e6e6e6}
+.cartbtn{background:transparent;border:1px solid #e6e6e6;padding:8px 10px;border-radius:8px;cursor:pointer}
+
+.container{max-width:1100px;margin:18px auto;padding:12px;display:grid;grid-template-columns:260px 1fr;gap:16px}
+.filters{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 4px 10px rgba(2,6,23,0.03)}
+.filters h3{margin:0 0 8px 0}
+.filters select{width:100%;padding:8px;border-radius:8px;border:1px solid #eee;margin-top:6px}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.products{grid-template-columns:repeat(4,1fr)}}
+
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(15,23,42,0.06); display:flex;flex-direction:column; cursor:pointer}
+.card .imgwrap{aspect-ratio:4/3;background:#f3f4f6}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:10px;display:flex;flex-direction:column;gap:8px}
+.title{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{font-size:12px;color:var(--muted);height:34px;overflow:hidden}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.addsmall{background:var(--accent);color:white;padding:6px 8px;border-radius:8px;border:none;cursor:pointer}
+
+.cartdrawer{position:fixed;right:16px;bottom:16px;width:320px;max-width:90vw;background:var(--card);border-radius:12px;box-shadow:0 20px 50px rgba(2,6,23,0.2);transform:translateY(120%);transition:transform .28s ease;overflow:hidden}
+.cartdrawer.open{transform:translateY(0)} 
+.carthead{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #f1f5f9}
+.cartitems{max-height:320px;overflow:auto;padding:8px}
+.cartitems .item{display:flex;gap:8px;padding:8px 4px;border-bottom:1px dashed #f1f5f9}
+.cartitems img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.cartfoot{padding:12px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);padding:16px;opacity:0;pointer-events:none;transition:opacity .18s ease}
+.modal.show{opacity:1;pointer-events:auto}
+.modalcontent{background:var(--card);border-radius:12px;max-width:720px;width:100%;padding:12px;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.modalcontent{grid-template-columns:1fr 1fr}}
+.modal img{width:100%;border-radius:8px;height:320px;object-fit:cover}
+.closemodal{position:absolute;right:18px;top:12px;background:transparent;border:none;font-size:22px;cursor:pointer}
+.modalActions{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.addbtn{background:var(--accent-2);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+
+.footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
+
+.muted{color:var(--muted);font-size:13px}
+
+/* small mobile layout: put cart drawer as button */
+@media(max-width:640px){
+  .container{grid-template-columns:1fr; padding-bottom:90px}
+  .filters{order:2}
+  .cartdrawer{right:0;left:0;bottom:0;width:100%;border-radius:12px 12px 0 0;transform:translateY(120%)}
+  .cartdrawer.open{transform:translateY(0)}
+}
